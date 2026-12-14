@@ -1,9 +1,15 @@
 package library
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+)
 
 func RunMenu() {
 	lib := NewLibrary()
+	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Println("==== Library Management System =====")
 		fmt.Println("1. Add book")
@@ -11,18 +17,32 @@ func RunMenu() {
 		fmt.Println("3. Return book")
 		fmt.Println("4. List available books")
 		fmt.Println("5. Exit")
-		var choice int
 		fmt.Print("Enter your choice: ")
-		fmt.Scan(&choice)
+		if !scanner.Scan() {
+			return
+		}
+		choice, err := strconv.Atoi(scanner.Text())
+		if err != nil {
+			fmt.Println("Invalid choice")
+			continue
+		}
 		switch choice {
 		case 1:
-			var id, title, author string
 			fmt.Print("Enter book ID: ")
-			fmt.Scan(&id)
+			if !scanner.Scan() {
+				return
+			}
+			id := scanner.Text()
 			fmt.Print("Enter book title: ")
-			fmt.Scan(&title)
+			if !scanner.Scan() {
+				return
+			}
+			title := scanner.Text()
 			fmt.Print("Enter book author: ")
-			fmt.Scan(&author)
+			if !scanner.Scan() {
+				return
+			}
+			author := scanner.Text()
 			book := Book{
 				ID:         id,
 				Title:      title,
@@ -31,32 +51,44 @@ func RunMenu() {
 			}
 			err := lib.AddBook(book)
 			if err != nil {
-				fmt.Print(err)
+				fmt.Println(err)
 			} else {
 				fmt.Println("Book added")
 			}
 		case 2:
-			var id string
 			fmt.Print("Enter book ID: ")
-			fmt.Scan(&id)
+			if !scanner.Scan() {
+				return
+			}
+			id := scanner.Text()
 			err := lib.BorrowBook(id)
 			if err != nil {
-				fmt.Print(err)
+				fmt.Println(err)
 			} else {
 				fmt.Println("Book borrowed")
 			}
 		case 3:
-			var id string
 			fmt.Print("Enter book ID: ")
-			fmt.Scan(&id)
+			if !scanner.Scan() {
+				return
+			}
+			id := scanner.Text()
 			err := lib.ReturnBook(id)
 			if err != nil {
-				fmt.Print(err)
+				fmt.Println(err)
 			} else {
 				fmt.Println("Book returned")
 			}
 		case 4:
-			fmt.Println("List available books")
+			books := lib.ListAvailableBooks()
+			if len(books) == 0 {
+				fmt.Println("No available books")
+			} else {
+				fmt.Println("Available books:")
+				for _, book := range books {
+					fmt.Printf("ID: %s, Title: %s, Author: %s\n", book.ID, book.Title, book.Author)
+				}
+			}
 		case 5:
 			return
 		default:

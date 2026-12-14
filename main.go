@@ -7,11 +7,12 @@ import (
 	"strconv"
 
 	"github.com/Aruzhan-2511/assignment1/library"
+	"github.com/Aruzhan-2511/assignment1/shapes"
 )
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
-	for{
+	for {
 		fmt.Println("==== Assignment 1 =====")
 		fmt.Println("1. Library Management System")
 		fmt.Println("2. Shapes")
@@ -32,7 +33,7 @@ func main() {
 		case 1:
 			library.RunMenu(scanner)
 		case 2:
-			fmt.Println("Shapes")
+			shapes.Run()
 		case 3:
 			fmt.Println("Company")
 		case 4:

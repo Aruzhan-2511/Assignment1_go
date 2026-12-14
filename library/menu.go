@@ -36,9 +36,25 @@ func RunMenu() {
 				fmt.Println("Book added")
 			}
 		case 2:
-			fmt.Println("Borrow book")
+			var id string
+			fmt.Print("Enter book ID: ")
+			fmt.Scan(&id)
+			err := lib.BorrowBook(id)
+			if err != nil {
+				fmt.Print(err)
+			} else {
+				fmt.Println("Book borrowed")
+			}
 		case 3:
-			fmt.Println("Return book")
+			var id string
+			fmt.Print("Enter book ID: ")
+			fmt.Scan(&id)
+			err := lib.ReturnBook(id)
+			if err != nil {
+				fmt.Print(err)
+			} else {
+				fmt.Println("Book returned")
+			}
 		case 4:
 			fmt.Println("List available books")
 		case 5:

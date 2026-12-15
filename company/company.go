@@ -26,3 +26,20 @@ func (p PartTimeEmployee) GetDetails() string {
 	salary := p.HourlyRate * p.HoursWorked
 	return fmt.Sprintf("Part time employee ID: %d, Name: %s, Hourly Rate: %.2F, Hours worked: %.2f, Salary: %.2F", p.ID, p.Name, p.HourlyRate, p.HoursWorked, salary)
 }
+
+type Company struct {
+	Employees map[uint64]Employee
+}
+
+func NewCompany() *Company {
+	return &Company{
+		Employees: make(map[uint64]Employee),
+	}
+}
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	if _, ok := c.Employees[id]; ok {
+		return fmt.Errorf("Employee with id %d already exists", id)
+	}
+	c.Employees[id] = e
+	return nil
+}

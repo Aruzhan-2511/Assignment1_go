@@ -43,3 +43,13 @@ func (c *Company) AddEmployee(id uint64, e Employee) error {
 	c.Employees[id] = e
 	return nil
 }
+
+func (c *Company) ListEmployees() {
+	if len(c.Employees) == 0 {
+		fmt.Println("No Employees")
+		return
+	}
+	for _, e := range c.Employees {
+		fmt.Println(e.GetDetails())
+	}
+}

@@ -21,3 +21,27 @@ func (b *BankAccount) Deposit(amount float64) error {
 	b.Transactions = append(b.Transactions, message)
 	return nil
 }
+func (b *BankAccount) Withdraw(amount float64) error {
+	if amount <= 0 || math.IsNaN(amount) || math.IsInf(amount, 0) {
+		return fmt.Errorf("invalid amount")
+	}
+	if amount > b.Balance {
+		return fmt.Errorf("insufficient balance")
+	}
+	b.Balance -= amount
+	message := fmt.Sprintf("Withdraw: %.2f", amount)
+	b.Transactions = append(b.Transactions, message)
+	return nil
+}
+func (b *BankAccount) GetBalance() float64 {
+	return b.Balance
+}
+func (b *BankAccount) ShowTransactions() {
+	if len(b.Transactions) == 0 {
+		fmt.Println("No transactions")
+		return
+	}
+	for i, transaction := range b.Transactions {
+		fmt.Printf("%d.%s\n", i+1, transaction)
+	}
+}

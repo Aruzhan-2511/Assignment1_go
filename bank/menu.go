@@ -1,12 +1,13 @@
 package bank
 
-import(
+import (
 	"bufio"
 	"fmt"
 	"strconv"
 )
-func RunMenu(scanner *bufio.Scanner, account *BankAccount){
-	for{
+
+func RunMenu(scanner *bufio.Scanner, account *BankAccount) {
+	for {
 		fmt.Println("\n=== Bank Account ===")
 		fmt.Println("1. Deposit")
 		fmt.Println("2. Withdraw")
@@ -15,45 +16,45 @@ func RunMenu(scanner *bufio.Scanner, account *BankAccount){
 		fmt.Println("0. Back")
 
 		fmt.Print("Enter your choice: ")
-		if !scanner.Scan(){
+		if !scanner.Scan() {
 			return
 		}
 		choice, err := strconv.Atoi(scanner.Text())
-		if err != nil{
+		if err != nil {
 			fmt.Println("Invalid input")
 			continue
 		}
-		switch choice{
+		switch choice {
 		case 1:
 			fmt.Print("Enter deposit amount: ")
-			if !scanner.Scan(){
+			if !scanner.Scan() {
 				return
 			}
 			amount, err := strconv.ParseFloat(scanner.Text(), 64)
-			if err != nil{
+			if err != nil {
 				fmt.Println("Invalid amount")
 				continue
 			}
 			err = account.Deposit(amount)
 			if err != nil {
 				fmt.Println(err)
-			} else{
+			} else {
 				fmt.Println("Deposit successful")
 			}
 		case 2:
 			fmt.Print("Enter withdrawal amount: ")
-			if !scanner.Scan(){
+			if !scanner.Scan() {
 				return
 			}
 			amount, err := strconv.ParseFloat(scanner.Text(), 64)
-			if err != nil{
+			if err != nil {
 				fmt.Println("Invalid amount")
 				continue
 			}
 			err = account.Withdraw(amount)
-			if err != nil{
+			if err != nil {
 				fmt.Println(err)
-			}  else{
+			} else {
 				fmt.Println("Withdrawal successful")
 			}
 		case 3:
@@ -64,5 +65,6 @@ func RunMenu(scanner *bufio.Scanner, account *BankAccount){
 			return
 		default:
 			fmt.Println("Invalid choice")
+		}
 	}
 }

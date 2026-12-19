@@ -25,7 +25,7 @@ func main() {
 		fmt.Println("2. Shapes")
 		fmt.Println("3. Company")
 		fmt.Println("4. Bank")
-		fmt.Println("5. Exit")
+		fmt.Println("0. Exit")
 		fmt.Println("Enter your choice: ")
 
 		if !scanner.Scan() {
@@ -45,7 +45,7 @@ func main() {
 			company.Run()
 		case 4:
 			bank.RunMenu(scanner, account)
-		case 5:
+		case 0:
 			return
 		default:
 			fmt.Println("Invalid choice")

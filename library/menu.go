@@ -14,7 +14,7 @@ func RunMenu(scanner *bufio.Scanner) {
 		fmt.Println("2. Borrow book")
 		fmt.Println("3. Return book")
 		fmt.Println("4. List available books")
-		fmt.Println("5. Back to main menu")
+		fmt.Println("0. Back to main menu")
 		fmt.Print("Enter your choice: ")
 		if !scanner.Scan() {
 			return
@@ -87,7 +87,7 @@ func RunMenu(scanner *bufio.Scanner) {
 					fmt.Printf("ID: %s, Title: %s, Author: %s\n", book.ID, book.Title, book.Author)
 				}
 			}
-		case 5:
+		case 0:
 			return
 		default:
 			fmt.Println("Invalid choice")

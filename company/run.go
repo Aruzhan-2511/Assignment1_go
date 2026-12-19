@@ -4,23 +4,23 @@ import "fmt"
 
 func Run() {
 	c := NewCompany()
-	e1 := FullTimeEmployee{
+	fullTimeEmployee := FullTimeEmployee{
 		ID:            1,
 		Name:          "Aruzhan",
 		MonthlySalary: 350000,
 	}
-	e2 := PartTimeEmployee{
+	partTimeEmployee := PartTimeEmployee{
 		ID:          2,
 		Name:        "Merei",
 		HourlyRate:  2500,
 		HoursWorked: 80,
 	}
 
-	err := c.AddEmployee(e1.ID, e1)
+	err := c.AddEmployee(fullTimeEmployee.ID, fullTimeEmployee)
 	if err != nil {
 		fmt.Println(err)
 	}
-	err = c.AddEmployee(e2.ID, e2)
+	err = c.AddEmployee(partTimeEmployee.ID, partTimeEmployee)
 	if err != nil {
 		fmt.Println(err)
 	}
